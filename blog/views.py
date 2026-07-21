@@ -17,7 +17,7 @@ def f_api(request):
             "error":"value error"
         })
     response = {}
-    response["Before Update"] = list(
+    response["Before Update"] = list(  
         Employee.objects.values()
     )
 
@@ -30,5 +30,8 @@ def f_api(request):
     response["after update"] = list(
         Employee.objects.values()
     )
+
+
+
 
     return JsonResponse(response,safe=False)
